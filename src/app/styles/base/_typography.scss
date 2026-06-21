@@ -1,0 +1,13 @@
+@layer base {
+  body {
+    color: var(--color-text);
+    font-family: Arial, Helvetica, ui-sans-serif, system-ui, sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    color: var(--color-text);
+    background: var(--color-accent);
+  }
+}
