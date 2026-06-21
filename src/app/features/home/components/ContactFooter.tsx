@@ -1,6 +1,8 @@
 import { profile } from "@/app/data/portfolio";
 import styles from "@/app/page.module.scss";
 
+import { ContactForm } from "./ContactForm";
+
 export function ContactFooter() {
   return (
     <footer id="contact" className={styles.footer}>
@@ -13,29 +15,7 @@ export function ContactFooter() {
           </h2>
           <span>Have a project in mind or just want to talk? Send me a note.</span>
         </div>
-        <form
-          className={styles.contactForm}
-          action={`mailto:${profile.email}`}
-          method="post"
-          encType="text/plain"
-        >
-          <label>
-            Name
-            <input name="name" type="text" placeholder="Your name" required />
-          </label>
-          <label>
-            Email
-            <input name="email" type="email" placeholder="you@example.com" required />
-          </label>
-          <label>
-            Message
-            <textarea name="message" placeholder="Tell me about your project..." rows={5} required />
-          </label>
-          <button type="submit">
-            <span className={styles.buttonLabel}>Send message <span aria-hidden="true">↗</span></span>
-            <span className={styles.buttonLabelClone} aria-hidden="true">Send message <span>↗</span></span>
-          </button>
-        </form>
+        <ContactForm email={profile.email} />
       </div>
       <div className={styles.footerMeta}>
         <div>

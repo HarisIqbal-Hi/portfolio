@@ -1,0 +1,95 @@
+@use "../abstracts" as *;
+
+@layer pages {
+  .siteHeader {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding-inline: $container-padding;
+    border-top: 4px solid #292929;
+    border-bottom: 1px solid var(--border-faint);
+    background: rgba(3, 3, 4, 0.86);
+    backdrop-filter: blur(18px);
+  }
+
+  .nav {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 3rem;
+    width: min(100%, 64rem);
+    min-height: 4.4rem;
+    margin-inline: auto;
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--color-accent);
+    font-size: 1.05rem;
+    font-weight: 850;
+    letter-spacing: -0.035em;
+    text-decoration: none;
+
+    span {
+      font-size: 1.35rem;
+      transform: rotate(-12deg);
+    }
+  }
+
+  .navLinks {
+    display: flex;
+    gap: 2.8rem;
+
+    a {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.2rem;
+      padding: 0.6rem 0.72rem;
+      overflow: clip;
+      border-radius: 0.25rem;
+      color: var(--color-text);
+      font-size: 0.72rem;
+      font-weight: 750;
+      text-decoration: none;
+      transition: color 180ms ease, background 180ms ease;
+
+      &:hover {
+        color: #050506;
+        background: var(--color-accent);
+      }
+    }
+  }
+
+  .headerMail {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    aspect-ratio: 1;
+    overflow: clip;
+    border: 1px solid var(--border-soft);
+    border-radius: 0.35rem;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    text-decoration: none;
+
+    &:hover {
+      color: #050506;
+      border-color: var(--color-accent);
+      background: var(--color-accent);
+    }
+  }
+
+  .logo:focus-visible,
+  .navLinks a:focus-visible,
+  .headerMail:focus-visible {
+    @include focus-ring;
+  }
+
+}
+

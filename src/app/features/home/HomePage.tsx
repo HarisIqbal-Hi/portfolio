@@ -1,4 +1,5 @@
 import styles from "@/app/page.module.scss";
+import { ScrollReveal } from "@/app/components/ui/ScrollReveal";
 
 import { AboutSection } from "./components/AboutSection";
 import { ContactFooter } from "./components/ContactFooter";
@@ -12,10 +13,10 @@ export function HomePage() {
     <main className={styles.page}>
       <SiteNav />
       <HeroSection />
-      <SkillsSection />
-      <WorkSection />
-      <AboutSection />
-      <ContactFooter />
+      <ScrollReveal><SkillsSection /></ScrollReveal>
+      <ScrollReveal><WorkSection /></ScrollReveal>
+      <ScrollReveal><AboutSection /></ScrollReveal>
+      <ScrollReveal><ContactFooter /></ScrollReveal>
     </main>
   );
 }

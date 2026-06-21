@@ -1,0 +1,161 @@
+@use "../abstracts" as *;
+
+@layer pages {
+  .footer {
+    padding-block: clamp(5rem, 9vw, 8rem) 2rem;
+    border-top: 1px solid var(--border-faint);
+  }
+
+  .contactPanel,
+  .footerMeta {
+    width: min(100%, 70rem);
+    margin-inline: auto;
+  }
+
+  .contactPanel {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
+    min-height: 25rem;
+    padding: clamp(2rem, 5vw, 4rem);
+    overflow: hidden;
+    border: 1px solid var(--border-soft);
+    border-radius: 0.65rem;
+    background:
+      radial-gradient(ellipse at 28% 95%, rgba(112, 42, 31, 0.48), transparent 46%),
+      radial-gradient(ellipse at 78% 90%, rgba(13, 65, 105, 0.55), transparent 45%),
+      linear-gradient(130deg, #0d0812, #050508 64%);
+
+    &::after {
+      position: absolute;
+      right: -10%;
+      bottom: -45%;
+      width: 72%;
+      aspect-ratio: 1;
+      border: 1px solid rgba(192, 127, 72, 0.15);
+      border-radius: 44% 56% 62% 38%;
+      box-shadow: 0 0 0 1.5rem rgba(45, 83, 123, 0.035), 0 0 0 3rem rgba(117, 63, 67, 0.03);
+      content: "";
+      transform: rotate(-18deg);
+    }
+  }
+
+  .contactCopy {
+    position: relative;
+    z-index: 1;
+
+    p {
+      margin: 0 0 1rem;
+      color: var(--color-accent);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      color: #e3a15e;
+      font-size: clamp(2rem, 4.6vw, 4rem);
+      letter-spacing: -0.06em;
+      line-height: 0.98;
+
+      span {
+        color: var(--color-text);
+      }
+    }
+
+    > span {
+      display: block;
+      margin-top: 1rem;
+      color: #ded9e2;
+      font-size: 0.82rem;
+    }
+  }
+
+  .contactForm {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.1rem;
+    border: 1px solid var(--border-soft);
+    border-radius: 0.45rem;
+    background: rgba(5, 5, 7, 0.82);
+    box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.28);
+
+    label {
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.65rem;
+      font-weight: 800;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border-soft);
+      border-radius: 0.25rem;
+      outline: 0;
+      color: var(--color-text);
+      background: #030304;
+      font-size: 0.75rem;
+
+      &:focus { border-color: var(--color-accent); }
+    }
+
+    input { min-height: 2.35rem; padding: 0.6rem; }
+    textarea { resize: vertical; padding: 0.6rem; }
+
+    button {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      justify-self: end;
+      min-width: 8.4rem;
+      min-height: 2.45rem;
+      padding: 0.6rem 0.8rem;
+      overflow: clip;
+      border: 1px solid var(--border-soft);
+      border-radius: 0.25rem;
+      color: var(--color-text);
+      background: #0b0b0e;
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
+
+      &:hover {
+        color: #050506;
+        border-color: var(--color-accent);
+        background: var(--color-accent);
+      }
+      &:focus-visible { @include focus-ring; }
+    }
+  }
+
+  .footerMeta {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr auto;
+    gap: 2rem;
+    align-items: end;
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-faint);
+    color: var(--color-muted);
+    font-size: 0.65rem;
+    line-height: 1.5;
+
+    div {
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    strong { color: var(--color-text); }
+  }
+
+}
+

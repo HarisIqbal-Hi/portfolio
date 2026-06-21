@@ -1,0 +1,61 @@
+@use "../abstracts" as *;
+
+@layer pages {
+  .revealSection {
+    opacity: 1;
+    transform: none;
+  }
+
+  .revealReady {
+    opacity: 0;
+    transform: translateY(1.2rem);
+    transition:
+      opacity 650ms ease,
+      transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+
+    .capabilityGrid article,
+    .projectCard,
+    .timeline article,
+    .skillGroup,
+    .contactPanel {
+      opacity: 0;
+      transform: translateY(0.8rem);
+      transition:
+        opacity 480ms ease,
+        transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+
+  .revealVisible {
+    opacity: 1;
+    transform: none;
+
+    .capabilityGrid article,
+    .projectCard,
+    .timeline article,
+    .skillGroup,
+    .contactPanel {
+      opacity: 1;
+      transform: none;
+    }
+
+    .capabilityGrid article:nth-child(1),
+    .projectCard:nth-child(1),
+    .timeline article:nth-child(1) { transition-delay: 90ms; }
+
+    .capabilityGrid article:nth-child(2),
+    .projectCard:nth-child(2),
+    .timeline article:nth-child(2) { transition-delay: 170ms; }
+
+    .capabilityGrid article:nth-child(3) { transition-delay: 250ms; }
+    .skillGroup:nth-child(1) { transition-delay: 120ms; }
+    .skillGroup:nth-child(2) { transition-delay: 170ms; }
+    .skillGroup:nth-child(3) { transition-delay: 220ms; }
+    .skillGroup:nth-child(4) { transition-delay: 270ms; }
+    .skillGroup:nth-child(5) { transition-delay: 320ms; }
+    .contactPanel { transition-delay: 100ms; }
+  }
+
+}
+

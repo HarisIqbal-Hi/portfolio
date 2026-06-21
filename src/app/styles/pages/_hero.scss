@@ -1,0 +1,289 @@
+@use "../abstracts" as *;
+
+@layer pages {
+  .hero {
+    position: relative;
+    display: grid;
+    width: min(calc(100% - 2rem), 80rem);
+    min-height: 43rem;
+    margin-inline: auto;
+    padding: clamp(5rem, 10vw, 9rem) clamp(1rem, 6vw, 6rem) 2rem;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-soft);
+    isolation: isolate;
+  }
+
+  .hero::before {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    background:
+      linear-gradient(rgba(207, 145, 83, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(207, 145, 83, 0.035) 1px, transparent 1px);
+    background-size: 40px 40px;
+    content: "";
+    mask-image: radial-gradient(circle at center, black 15%, transparent 70%);
+  }
+
+  .heroGlow {
+    position: absolute;
+    z-index: -1;
+    top: 16%;
+    left: 50%;
+    width: min(70vw, 48rem);
+    height: 31rem;
+    background:
+      radial-gradient(circle at 68% 65%, rgba(19, 78, 74, 0.58), transparent 37%),
+      radial-gradient(circle at 36% 62%, rgba(126, 61, 35, 0.66), transparent 39%),
+      radial-gradient(circle at 52% 28%, rgba(116, 74, 38, 0.26), transparent 44%);
+    background-repeat: no-repeat;
+    background-position: -2% 1%, 2% -1%, 0 0;
+    background-size: 108% 108%, 112% 112%, 104% 104%;
+    filter: blur(62px);
+    opacity: 0.72;
+    transform: translateX(-50%);
+    animation: glow-drift 18s ease-in-out infinite alternate;
+    will-change: transform, background-position;
+  }
+
+  @keyframes glow-drift {
+    0% {
+      background-position: -2% 1%, 2% -1%, 0 0;
+      transform: translate3d(-52%, -1.5%, 0) scale(0.98);
+    }
+    50% {
+      background-position: 3% -2%, -2% 2%, 1% -3%;
+      transform: translate3d(-48%, 1%, 0) scale(1.03);
+    }
+    100% {
+      background-position: -1% 3%, 3% -2%, -2% 2%;
+      transform: translate3d(-51%, 2.5%, 0) scale(1);
+    }
+  }
+
+  .heroContent {
+    align-self: center;
+    width: min(100%, 47rem);
+    margin-inline: auto;
+  }
+
+  .heroIdentity {
+    display: flex;
+    align-items: center;
+  }
+
+  .heroIdentity h1 {
+    margin: 0;
+    font-size: clamp(2.5rem, 5.7vw, 4.75rem);
+    font-weight: 850;
+    letter-spacing: -0.065em;
+    line-height: 0.98;
+
+    strong {
+      color: var(--color-accent);
+      font: inherit;
+    }
+  }
+
+  .rotatingRole {
+    display: inline-block;
+    min-height: 1em;
+    color: var(--color-accent);
+    font: inherit;
+    white-space: nowrap;
+
+    .animatedRole {
+      border-right: 0.08em solid currentColor;
+      padding-right: 0.08em;
+      animation: cursor-blink 0.8s steps(1) infinite;
+    }
+  }
+
+  .roleFallback {
+    display: none;
+  }
+
+  @keyframes cursor-blink {
+    0%, 48% { border-color: currentColor; }
+    49%, 100% { border-color: transparent; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animatedRole { display: none; }
+    .roleFallback { display: inline; }
+    .heroGlow { animation: none; }
+    .revealReady,
+    .revealReady .capabilityGrid article,
+    .revealReady .projectCard,
+    .revealReady .timeline article,
+    .revealReady .skillGroup,
+    .revealReady .contactPanel {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .buttonLabel,
+    .buttonLabelClone { transition: none; }
+    .buttonLabelClone { display: none; }
+    .primaryButton:hover .buttonLabel,
+    .secondaryButton:hover .buttonLabel,
+    .smallCta:hover .buttonLabel,
+    .navLinks a:hover .buttonLabel,
+    .headerMail:hover .buttonLabel,
+    .contactForm button:hover .buttonLabel {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .intro {
+    max-width: 42rem;
+    margin: 1.7rem 0 0;
+    color: #d4d0d9;
+    font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+    line-height: 1.55;
+  }
+
+  .heroActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.6rem 0 0;
+  }
+
+  .primaryButton,
+  .secondaryButton,
+  .smallCta {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.7rem;
+    padding: 0.68rem 0.95rem;
+    overflow: clip;
+    border: 1px solid var(--border-soft);
+    border-radius: 0.3rem;
+    color: var(--color-text);
+    background: rgba(5, 5, 7, 0.72);
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: color 180ms ease, border-color 180ms ease, background 180ms ease, transform 180ms ease;
+
+    &:hover {
+      color: #050506;
+      border-color: var(--color-accent);
+      background: var(--color-accent);
+      transform: translateY(-2px);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  .buttonLabel,
+  .buttonLabelClone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1) 130ms,
+      opacity 100ms ease 130ms;
+  }
+
+  .buttonLabelClone {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: translateY(115%);
+    transition-delay: 0ms;
+  }
+
+  .primaryButton:hover .buttonLabel,
+  .secondaryButton:hover .buttonLabel,
+  .smallCta:hover .buttonLabel,
+  .navLinks a:hover .buttonLabel,
+  .headerMail:hover .buttonLabel,
+  .contactForm button:hover .buttonLabel {
+    opacity: 0;
+    transform: translateY(-145%);
+    transition-delay: 0ms;
+  }
+
+  .primaryButton:hover .buttonLabelClone,
+  .secondaryButton:hover .buttonLabelClone,
+  .smallCta:hover .buttonLabelClone,
+  .navLinks a:hover .buttonLabelClone,
+  .headerMail:hover .buttonLabelClone,
+  .contactForm button:hover .buttonLabelClone {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 130ms;
+  }
+
+  .actionDivider {
+    width: 1px;
+    height: 1.4rem;
+    margin-inline: 0.6rem;
+    background: var(--border-soft);
+  }
+
+  .heroSocials {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+
+    a {
+      color: var(--color-muted);
+      font-size: 0.68rem;
+      font-weight: 750;
+      text-decoration: none;
+      transition: color 160ms ease;
+
+      &:hover { color: var(--color-accent); }
+      &:focus-visible { @include focus-ring; }
+    }
+  }
+
+  .proofGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-self: end;
+    width: min(100%, 47rem);
+    margin: 5rem auto 0;
+    padding: 0;
+    border-top: 1px solid var(--border-faint);
+
+    div {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      padding: 1rem;
+      border-right: 1px solid var(--border-faint);
+
+      &:first-child { padding-left: 0; }
+      &:last-child { border-right: 0; }
+    }
+
+    dt {
+      color: var(--color-accent);
+      font-size: 1rem;
+      font-weight: 900;
+    }
+
+    dd {
+      margin: 0;
+      color: var(--color-muted);
+      font-size: 0.65rem;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+  }
+
+}
+

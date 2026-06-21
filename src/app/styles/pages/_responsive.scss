@@ -1,0 +1,47 @@
+@use "../abstracts" as *;
+
+@layer pages {
+  @include mq("tablet") {
+    .capabilityGrid { grid-template-columns: 1fr; }
+    .capabilityGrid article { min-height: auto; }
+    .technicalStack { grid-template-columns: 1fr; }
+    .sectionIntro,
+    .experienceSection,
+    .contactPanel { grid-template-columns: 1fr; }
+    .contactPanel { min-height: auto; }
+    .projectCard { min-height: 24rem; }
+    .footerMeta { grid-template-columns: 1fr 1fr; }
+    .footerMeta > span:last-child { grid-column: 1 / -1; }
+  }
+
+  @include mq("phone") {
+    .siteHeader { padding-inline: 1rem; }
+    .nav { gap: 1rem; }
+    .navLinks { justify-content: center; gap: 1.2rem; }
+    .navLinks a:first-child { display: none; }
+    .navLinks a:last-child { display: none; }
+    .hero {
+      width: 100%;
+      min-height: auto;
+      padding: 5rem 1rem 1rem;
+    }
+    .heroIdentity h1 { font-size: clamp(2.75rem, 13vw, 4.1rem); }
+    .intro,
+    .heroActions { margin-left: 0; }
+    .actionDivider { display: none; }
+    .proofGrid { grid-template-columns: 1fr; margin-top: 3rem; }
+    .proofGrid div {
+      padding-inline: 0;
+      border-right: 0;
+      border-bottom: 1px solid var(--border-faint);
+    }
+    .projectGrid { grid-template-columns: 1fr; }
+    .skillGroup { grid-template-columns: 1fr; }
+    .timeline article { grid-template-columns: 1fr; gap: 0.65rem; }
+    .contactPanel { padding: 1.25rem; }
+    .contactCopy h2 { font-size: 2.4rem; }
+    .footerMeta { grid-template-columns: 1fr; }
+    .footerMeta > span:last-child { grid-column: auto; }
+  }
+}
+

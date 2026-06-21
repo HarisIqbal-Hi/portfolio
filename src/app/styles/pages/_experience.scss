@@ -1,0 +1,77 @@
+@use "../abstracts" as *;
+
+@layer pages {
+  .experienceSection {
+    display: grid;
+    grid-template-columns: 0.75fr 1.25fr;
+    gap: clamp(3rem, 7vw, 7rem);
+    border-top: 1px solid var(--border-faint);
+  }
+
+  .timeline {
+    border-top: 1px solid var(--border-soft);
+
+    article {
+      display: grid;
+      grid-template-columns: 6.5rem 1fr;
+      gap: 1.5rem;
+      padding-block: 2rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    p { margin: 0; }
+  }
+
+  .period,
+  .jobMeta {
+    color: var(--color-muted);
+    font-size: 0.68rem;
+  }
+
+  .company {
+    font-size: 1.45rem;
+    font-weight: 850;
+    letter-spacing: -0.04em;
+  }
+
+  .jobMeta { margin-top: 0.35rem !important; }
+
+  .jobSummary {
+    margin-top: 1.1rem !important;
+    color: #d0ccd5;
+    font-size: 0.8rem;
+    line-height: 1.65;
+  }
+
+  .jobBullets {
+    display: grid;
+    gap: 0.62rem;
+    margin: 1.15rem 0 0;
+    padding-left: 1.05rem;
+
+    li {
+      padding-left: 0.2rem;
+      color: var(--color-muted);
+      font-size: 0.75rem;
+      line-height: 1.55;
+
+      &::marker {
+        color: var(--color-accent);
+      }
+    }
+  }
+
+  .jobHighlight {
+    display: inline-block;
+    margin-top: 1rem !important;
+    padding: 0.4rem 0.55rem;
+    border: 1px solid rgba(227, 161, 94, 0.28);
+    border-radius: 0.25rem;
+    color: #efb77f;
+    background: rgba(227, 161, 94, 0.07);
+    font-size: 0.65rem;
+    font-weight: 800;
+  }
+
+}
+
