@@ -2,46 +2,126 @@
 
 @layer pages {
   @include mq("tablet") {
-    .capabilityGrid { grid-template-columns: 1fr; }
+    .capabilityGrid,
+    .systemCardGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .capabilityGrid article { min-height: auto; }
-    .technicalStack { grid-template-columns: 1fr; }
+    .technicalStack,
     .sectionIntro,
     .experienceSection,
-    .contactPanel { grid-template-columns: 1fr; }
+    .contactPanel,
+    .productSectionHeader,
+    .impactSection,
+    .thinkingSection { grid-template-columns: 1fr; }
     .contactPanel { min-height: auto; }
-    .projectCard { min-height: 24rem; }
+    .projectCard { min-height: 31rem; }
     .footerMeta { grid-template-columns: 1fr 1fr; }
     .footerMeta > span:last-child { grid-column: 1 / -1; }
+    .navLinks { gap: 0.75rem; }
+    .navLinks a { padding-inline: 0.48rem; }
+    .builderShell { grid-template-columns: 1fr; }
+    .builderControls {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-right: 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .impactIntro,
+    .thinkingIntro { max-width: 32rem; }
+    .thinkingSteps li { grid-template-columns: 2.5rem 0.7fr 1fr; }
+    .heroStage {
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+    }
+    .heroVisual {
+      width: min(72vw, 24rem);
+      min-height: min(78vw, 25rem);
+      margin-inline: auto;
+    }
+    .heroPortrait { height: 108%; }
   }
 
   @include mq("phone") {
     .siteHeader { padding-inline: 1rem; }
-    .nav { gap: 1rem; }
-    .navLinks { justify-content: center; gap: 1.2rem; }
-    .navLinks a:first-child { display: none; }
-    .navLinks a:last-child { display: none; }
+    .nav { gap: 0.75rem; min-height: 4rem; }
+    .logo { font-size: 0.92rem; }
+    .navLinks { display: none; }
+    .paletteTrigger span { display: none; }
     .hero {
       width: 100%;
-      min-height: auto;
-      padding: 5rem 1rem 1rem;
+      min-height: calc(100svh - 4rem);
+      padding: 6rem 1rem 1rem;
     }
-    .heroIdentity h1 { font-size: clamp(2.75rem, 13vw, 4.1rem); }
+    .heroStage { gap: 1.8rem; }
+    .heroContent h1 {
+      letter-spacing: -0.06em;
+    }
+    .heroGreeting { font-size: clamp(2.65rem, 12vw, 4.1rem); }
+    .heroRoleLine {
+      font-size: clamp(2.3rem, 10.5vw, 3.35rem);
+      letter-spacing: -0.052em;
+    }
+    .heroVisual {
+      width: min(86vw, 21rem);
+      min-height: min(86vw, 22rem);
+    }
+    .heroDomains { line-height: 1.8; }
+    .heroDomains span { margin-inline: 0.25rem; }
     .intro,
     .heroActions { margin-left: 0; }
     .actionDivider { display: none; }
     .proofGrid { grid-template-columns: 1fr; margin-top: 3rem; }
     .proofGrid div {
+      grid-template-columns: 4.7rem 1fr;
+      align-items: baseline;
       padding-inline: 0;
       border-right: 0;
       border-bottom: 1px solid var(--border-faint);
     }
-    .projectGrid { grid-template-columns: 1fr; }
+    .builderControls { grid-template-columns: 1fr; }
+    .choiceGrid { grid-template-columns: 1fr 1fr; }
+    .builderPreview { min-height: 31rem; }
+    .previewCopy { margin-top: 2.5rem; }
+    .systemFlow {
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      padding-top: 2.4rem;
+    }
+    .systemFlow li {
+      grid-template-columns: 2rem 1fr;
+      align-items: center;
+      min-height: 3.5rem;
+    }
+    .systemFlow li:not(:last-child)::after {
+      top: auto;
+      right: 50%;
+      bottom: -0.54rem;
+      content: "↓";
+      transform: translateX(50%);
+    }
+    .systemFlow .activeFlowStep { transform: translateX(0.25rem); }
+    .focusNote { grid-template-columns: 1fr; gap: 0.45rem; }
+    .metricGrid,
+    .projectGrid,
+    .systemCardGrid,
+    .capabilityGrid { grid-template-columns: 1fr; }
+    .metricGrid article { min-height: 11rem; }
+    .projectCard { min-height: 34rem; }
+    .projectBody { padding-top: 5rem; }
+    .caseDetails dl div { grid-template-columns: 1fr; gap: 0.35rem; }
+    .systemCardGrid > article { min-height: auto; }
+    .thinkingSteps li {
+      grid-template-columns: 2.3rem 1fr;
+      gap: 0.75rem;
+    }
+    .thinkingSteps li p { grid-column: 2; }
     .skillGroup { grid-template-columns: 1fr; }
-    .timeline article { grid-template-columns: 1fr; gap: 0.65rem; }
+    .selectedWorkCard { gap: 1.25rem; }
     .contactPanel { padding: 1.25rem; }
     .contactCopy h2 { font-size: 2.4rem; }
     .footerMeta { grid-template-columns: 1fr; }
     .footerMeta > span:last-child { grid-column: auto; }
+    .commandPanel nav a {
+      grid-template-columns: 2rem 1fr auto;
+    }
+    .commandPanel nav a small { display: none; }
   }
 }
-

@@ -4,65 +4,42 @@ import { useEffect, useState } from "react";
 
 import styles from "@/app/page.module.scss";
 
-const roles = [
-  "Front-End Engineer",
-  "Backend Engineer",
-  "Full Stack Engineer",
-  "Software Engineer",
-];
-
-type Phase = "typing" | "holding" | "deleting";
+const roles = ["Software Engineer", "Web Engineer"];
+const holdDelay = 2600;
+const transitionDelay = 260;
 
 export function RotatingRole() {
   const [roleIndex, setRoleIndex] = useState(0);
-  const [text, setText] = useState("");
-  const [phase, setPhase] = useState<Phase>("typing");
+  const [isSwitching, setIsSwitching] = useState(false);
+  const role = roles[roleIndex];
 
   useEffect(() => {
-    const role = roles[roleIndex];
-    let delay = 58;
+    const holdTimeout = window.setTimeout(() => {
+      setIsSwitching(true);
 
-    if (phase === "typing" && text === role) {
-      delay = 2000;
-    } else if (phase === "holding") {
-      delay = 36;
-    } else if (phase === "deleting" && text === "") {
-      delay = 240;
-    }
-
-    const timeout = window.setTimeout(() => {
-      if (phase === "typing") {
-        if (text === role) {
-          setPhase("holding");
-        } else {
-          setText(role.slice(0, text.length + 1));
-        }
-        return;
-      }
-
-      if (phase === "holding") {
-        setPhase("deleting");
-        return;
-      }
-
-      if (text.length > 0) {
-        setText(text.slice(0, -1));
-      } else {
+      const switchTimeout = window.setTimeout(() => {
         setRoleIndex((current) => (current + 1) % roles.length);
-        setPhase("typing");
-      }
-    }, delay);
+        setIsSwitching(false);
+      }, transitionDelay);
 
-    return () => window.clearTimeout(timeout);
-  }, [phase, roleIndex, text]);
+      return () => window.clearTimeout(switchTimeout);
+    }, holdDelay);
+
+    return () => window.clearTimeout(holdTimeout);
+  }, [roleIndex]);
 
   return (
     <span
       className={styles.rotatingRole}
-      aria-label="Front-End Engineer, Backend Engineer, Full Stack Engineer, and Software Engineer"
+      aria-label="Software Engineer and Web Engineer"
     >
-      <span className={styles.animatedRole} aria-hidden="true">{text}</span>
-      <span className={styles.roleFallback} aria-hidden="true">Full Stack Engineer</span>
+      <span
+        className={`${styles.animatedRole} ${isSwitching ? styles.roleIsSwitching : ""}`}
+        aria-hidden="true"
+      >
+        {role}
+      </span>
+      <span className={styles.roleFallback} aria-hidden="true">Software Engineer</span>
     </span>
   );
 }

@@ -5,25 +5,26 @@ export function AboutSection() {
   return (
     <section id="experience" className={styles.experienceSection}>
       <div className={styles.experienceIntro}>
-        <p className={styles.kicker}>Experience</p>
-        <h2>Built in teams where reliability matters.</h2>
+        <p className={styles.kicker}>SELECTED WORK</p>
+        <h2>Products I helped ship.</h2>
         <p>
-          I work across product UI, state, APIs, data, and delivery, especially where the workflow is
-          complicated and the experience cannot afford to be.
+          Product systems I helped shape across onboarding, dashboards, APIs, data states, testing,
+          and release quality.
         </p>
       </div>
-      <div className={styles.timeline}>
+      <div className={styles.selectedWorkGrid}>
         {experience.map((item) => (
-          <article key={item.company}>
-            <p className={styles.period}>{item.period}</p>
-            <div>
+          <article className={styles.selectedWorkCard} key={item.company}>
+            <div className={styles.selectedWorkHeader}>
               <p className={styles.company}>{item.company}</p>
-              <p className={styles.jobMeta}>{item.role} · {item.location}</p>
-              <p className={styles.jobSummary}>{item.summary}</p>
-              <ul className={styles.jobBullets}>
-                {item.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
-              </ul>
-              <p className={styles.jobHighlight}>{item.highlight}</p>
+              <p className={styles.jobMeta}>{item.meta}</p>
+            </div>
+            <div className={styles.selectedWorkBody}>
+              <h3>{item.productArea}</h3>
+              <p>{item.story}</p>
+            </div>
+            <div className={styles.workChips} aria-label={`${item.company} technologies and domains`}>
+              {item.chips.map((chip) => <span key={chip}>{chip}</span>)}
             </div>
           </article>
         ))}

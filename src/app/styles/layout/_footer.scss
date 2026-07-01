@@ -126,12 +126,13 @@
       font-size: 0.68rem;
       font-weight: 800;
       cursor: pointer;
-      transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
+      transition: color 180ms ease, border-color 180ms ease, background 180ms ease, transform 180ms ease;
 
       &:hover {
         color: #050506;
         border-color: var(--color-accent);
         background: var(--color-accent);
+        transform: translateY(-2px);
       }
       &:focus-visible { @include focus-ring; }
     }
@@ -158,4 +159,3 @@
   }
 
 }
-

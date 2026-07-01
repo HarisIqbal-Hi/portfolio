@@ -9,20 +9,21 @@ export const profile = {
   availability: "Open to thoughtful opportunities",
   headline: "I build the systems behind products people trust.",
   summary:
-    "Web engineer with nearly four years of experience building reliable fintech, healthcare, and data products across frontend systems, backend APIs, and complex user workflows.",
+    "I build frontend and full-stack web products with React, TypeScript, backend APIs, and reliable user workflows.",
 };
 
 export const navItems = [
   { label: "Home", href: "#top" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#work" },
+  { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ];
 
 export const proofPoints = [
   { metric: "4 yrs", label: "shipping web products" },
-  { metric: "38", label: "modules on one API layer" },
-  { metric: "390+", label: "frontend test cases" },
+  { metric: "Optimization", label: "faster, smoother user flows" },
+  { metric: "Architecture", label: "systems that scale clearly" },
 ];
 
 export const projects = [
@@ -46,58 +47,23 @@ export const projects = [
 
 export const skillGroups = [
   {
-    label: "Frontend",
+    label: "Frontend Systems",
     items: [
       "React",
       "Next.js",
       "TypeScript",
-      "Redux Toolkit",
       "TanStack Query",
-      "Material UI",
+      "Redux Toolkit",
       "Tailwind CSS",
-      "Vue.js (basic)",
-      "Accessibility",
-      "Performance",
     ],
   },
   {
-    label: "Backend & APIs",
-    items: ["Node.js", "Express", "FastAPI", "Prisma ORM", "REST APIs", "OpenAPI"],
+    label: "API-Driven Products",
+    items: ["Node.js", "Express.js", "REST APIs", "OpenAPI", "Prisma", "PostgreSQL", "MongoDB"],
   },
   {
-    label: "Data & Cloud",
-    items: [
-      "PostgreSQL",
-      "PostGIS",
-      "MongoDB",
-      "GeoJSON",
-      "AWS Amplify",
-      "AWS S3",
-      "Vercel",
-    ],
-  },
-  {
-    label: "Testing & Delivery",
-    items: [
-      "Jest",
-      "Unit Testing",
-      "Integration Testing",
-      "Docker",
-      "GitHub Actions",
-      "Git",
-      "Postman",
-    ],
-  },
-  {
-    label: "Architecture",
-    items: [
-      "Microservices",
-      "Vertical Slice",
-      "Clean Architecture",
-      "Modular Design",
-      "OOP",
-      "Data Modeling",
-    ],
+    label: "Quality & Delivery",
+    items: ["Jest", "Integration Testing", "Postman", "Docker", "GitHub Actions"],
   },
 ];
 
@@ -112,7 +78,7 @@ export const capabilities = [
     icon: "◆",
     title: "Tools I use",
     description: "A modern TypeScript stack from interface to infrastructure.",
-    items: ["React, Next.js, TypeScript", "Node.js, Express, FastAPI", "PostgreSQL, PostGIS, MongoDB", "Docker, AWS, GitHub Actions"],
+    items: ["React, Next.js, TypeScript, JavaScript", "Node.js, Express, FastAPI", "PostgreSQL, MongoDB", "Docker, AWS, GitHub Actions"],
   },
   {
     icon: "◎",
@@ -124,31 +90,19 @@ export const capabilities = [
 
 export const experience = [
   {
-    period: "2025 - now",
     company: "Smart Energy Pay",
-    role: "Software Engineer",
-    location: "Remote · Germany",
-    summary:
-      "Building the foundation of a neo-banking product: shared API infrastructure, KYC and KYB onboarding, session security, wallets, transactions, exports, and release-quality tooling.",
-    bullets: [
-      "Built a shared TypeScript API layer that centralizes token refresh, retries, file uploads, i18n requests, and joint-account scoping across 38 modules.",
-      "Developed KYC, KYB, Junior KYC, and US KYC onboarding with Redux Toolkit, dynamic FormData, file uploads, and saved progress for 50+ field forms.",
-      "Expanded frontend testing across authentication, API contracts, UI flows, inactivity handling, and SSR-safe utilities to roughly 390 test cases.",
-    ],
-    highlight: "38 modules unified · 50+ field flows · ~390 tests",
+    meta: "Software Engineer · Remote · Germany · 2025 – now",
+    productArea: "Neo-banking product foundation",
+    story:
+      "I work on the product layer behind onboarding, account access, wallets, transactions, exports, and session security. The work sits between backend APIs and user-facing workflows, where small mistakes can break trust: token refresh, retries, file uploads, saved progress, localization, and different KYC/KYB paths all need to behave clearly.",
+    chips: ["React", "TypeScript", "API Layer", "KYC/KYB", "Testing", "Fintech"],
   },
   {
-    period: "2022 - 2024",
     company: "Behavidence",
-    role: "Software Engineer",
-    location: "Remote · United States",
-    summary:
-      "Built privacy-minded healthcare dashboards, custom analytics, local persistence, subscription flows, and a maintainable vertical-slice frontend architecture.",
-    bullets: [
-      "Structured a TypeScript and React healthcare frontend with vertical-slice clean architecture, keeping feature UI, hooks, state, APIs, and types maintainable.",
-      "Built custom Recharts analytics that turned patient activity and mental-health trends into clearer provider-facing dashboards.",
-      "Used React Query caching to reduce repeated API calls by roughly 30%, while deployment automation cut releases from about 20 minutes to 5.",
-    ],
-    highlight: "30% fewer repeated API calls · releases cut from 20 to 5 min",
+    meta: "Software Engineer · Remote · United States · 2022 – 2024",
+    productArea: "Healthcare dashboards and product workflows",
+    story:
+      "I worked on privacy-minded healthcare web products where providers needed clear dashboards, patient activity insights, subscription flows, and reliable app configuration. My focus was turning API data, local state, charts, and user permissions into screens that stayed understandable and maintainable as the product grew.",
+    chips: ["React", "Next.js", "TypeScript", "Dashboards", "Analytics", "Healthcare SaaS"],
   },
 ];

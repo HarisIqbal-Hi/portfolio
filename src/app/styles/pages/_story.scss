@@ -1,0 +1,1139 @@
+@use "../abstracts" as *;
+
+// ─────────────────────────────────────────────────────────────────────
+// Story Mode: Cinematic Full-Screen Experience
+// ─────────────────────────────────────────────────────────────────────
+
+@layer pages {
+
+  // ── Stage ────────────────────────────────────────────────────────
+  .storyStage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    overflow-x: clip;
+    color: var(--color-text);
+  }
+
+  // ── Scene Background ─────────────────────────────────────────────
+  .sceneBackground {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    transition: background 900ms ease, opacity 900ms ease;
+    pointer-events: none;
+  }
+
+  // Background variants — each scene gets a unique cinematic gradient
+  .sceneBgGate {
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 50%, rgba(227, 161, 94, 0.09), transparent 55%),
+      radial-gradient(ellipse 70% 80% at 80% 20%, rgba(22, 91, 147, 0.11), transparent 50%),
+      linear-gradient(160deg, #030206 0%, #080510 45%, #040a12 100%);
+  }
+
+  .sceneBgCuriosity {
+    background:
+      radial-gradient(ellipse 90% 70% at 15% 40%, rgba(119, 185, 147, 0.08), transparent 50%),
+      radial-gradient(ellipse 60% 80% at 90% 70%, rgba(22, 91, 147, 0.1), transparent 55%),
+      linear-gradient(155deg, #030507 0%, #050810 45%, #040611 100%);
+  }
+
+  .sceneBgFoundation {
+    background:
+      radial-gradient(ellipse 70% 60% at 10% 60%, rgba(22, 91, 147, 0.12), transparent 50%),
+      radial-gradient(ellipse 50% 70% at 85% 25%, rgba(119, 185, 147, 0.07), transparent 55%),
+      linear-gradient(150deg, #02040a 0%, #040810 48%, #030609 100%);
+  }
+
+  .sceneBgProducts {
+    background:
+      radial-gradient(ellipse 80% 65% at 25% 45%, rgba(227, 161, 94, 0.1), transparent 50%),
+      radial-gradient(ellipse 60% 70% at 75% 65%, rgba(180, 80, 80, 0.07), transparent 50%),
+      linear-gradient(145deg, #060305 0%, #0c0709 45%, #06040d 100%);
+  }
+
+  .sceneBgProjects {
+    background:
+      radial-gradient(ellipse 75% 60% at 20% 55%, rgba(22, 91, 147, 0.13), transparent 50%),
+      radial-gradient(ellipse 65% 75% at 85% 30%, rgba(227, 161, 94, 0.07), transparent 55%),
+      linear-gradient(160deg, #020508 0%, #040912 48%, #060408 100%);
+  }
+
+  .sceneBgWorkingStyle {
+    background:
+      radial-gradient(ellipse 85% 65% at 30% 50%, rgba(119, 185, 147, 0.1), transparent 50%),
+      radial-gradient(ellipse 55% 70% at 80% 25%, rgba(22, 91, 147, 0.09), transparent 55%),
+      linear-gradient(155deg, #030706 0%, #050a08 48%, #040710 100%);
+  }
+
+  .sceneBgContact {
+    background:
+      radial-gradient(ellipse 80% 70% at 25% 45%, rgba(227, 161, 94, 0.12), transparent 50%),
+      radial-gradient(ellipse 60% 60% at 80% 70%, rgba(119, 185, 147, 0.08), transparent 50%),
+      linear-gradient(145deg, #060405 0%, #0a0707 48%, #060409 100%);
+  }
+
+  // Subtle noise overlay for texture
+  .sceneBackdropNoise {
+    position: absolute;
+    inset: 0;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    pointer-events: none;
+  }
+
+  // Radial vignette for cinematic depth
+  .sceneVignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 100% 100% at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.55) 100%);
+    pointer-events: none;
+  }
+
+  // ── Progress Path — ghost chapter indicator, bottom-left ─────────
+  .storyProgressPath {
+    position: fixed;
+    z-index: 4;
+    bottom: 2.2rem;
+    left: $container-padding;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  // Large ghost chapter number — muted background-style text
+  .progressChapterNum {
+    display: block;
+    color: rgba(255, 255, 255, 0.045);
+    font-size: clamp(4rem, 10vw, 7.5rem);
+    font-weight: 900;
+    letter-spacing: -0.06em;
+    line-height: 1;
+    // Subtle text shadow for depth
+    text-shadow: 0 2px 40px rgba(0, 0, 0, 0.4);
+    transition: color 600ms ease;
+  }
+
+  // Small chapter meta below
+  .progressMeta {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-top: 0.3rem;
+    padding-left: 0.1rem;
+  }
+
+  .progressStepCount {
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 0.8rem;
+    font-weight: 760;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .progressLabel {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.88rem;
+    font-weight: 820;
+    letter-spacing: 0.04em;
+    transition: color 600ms ease;
+  }
+
+  // ── Controls ─────────────────────────────────────────────────────
+  .storyControls {
+    position: fixed;
+    z-index: 10;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem $container-padding;
+    background: rgba(3, 3, 6, 0.5);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  .storyControlsHome {
+    color: var(--color-accent);
+    font-size: 0.72rem;
+    font-weight: 850;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition: opacity 180ms ease;
+
+    &:hover {
+      opacity: 0.75;
+    }
+  }
+
+  .storyControlsActions {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .storyControlBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 1.9rem;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.25rem;
+    color: rgba(255, 255, 255, 0.55);
+    background: transparent;
+    font-size: 0.62rem;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
+
+    &:hover:not(:disabled) {
+      color: var(--color-text);
+      border-color: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+  }
+
+  // ── Content Column ────────────────────────────────────────────────
+  // The "storyContentColumn" is used as a plain class (not CSS module)
+  // because it's applied directly in JSX without module reference.
+  // Override: use global selector inside the layer.
+  :global(.storyContentColumn) {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+    width: min(calc(100% - 2rem), 62rem);
+    margin-inline: auto;
+    padding: clamp(2rem, 6vw, 5rem) 0 clamp(2rem, 4vw, 4rem);
+    padding-left: clamp(1rem, 6vw, 6rem);
+  }
+
+  :global(.storySavedBanner) {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem $container-padding;
+    border-bottom: 1px solid rgba(227, 161, 94, 0.18);
+    background: rgba(227, 161, 94, 0.06);
+
+    span {
+      flex: 1;
+      color: rgba(227, 161, 94, 0.8);
+      font-size: 0.7rem;
+    }
+
+    button {
+      padding: 0.35rem 0.65rem;
+      border: 1px solid rgba(227, 161, 94, 0.35);
+      border-radius: 0.22rem;
+      color: var(--color-accent);
+      background: transparent;
+      font-size: 0.62rem;
+      font-weight: 800;
+      cursor: pointer;
+
+      &:hover {
+        background: rgba(227, 161, 94, 0.1);
+      }
+    }
+  }
+
+  // ── Scene Content ─────────────────────────────────────────────────
+  .storySceneContent {
+    display: grid;
+    gap: 1.4rem;
+    max-width: 54rem;
+    animation: sceneEnter 450ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .storySceneExiting {
+    animation: sceneExit 320ms ease forwards;
+    pointer-events: none;
+  }
+
+  @keyframes sceneEnter {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes sceneExit {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-0.75rem);
+    }
+  }
+
+  // ── Scene Text Elements ───────────────────────────────────────────
+  .sceneEyebrow {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .sceneEyebrowAccent {
+    color: var(--color-accent);
+    font-size: 0.82rem;
+    font-weight: 850;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .sceneChapterLabel {
+    color: rgba(255, 255, 255, 0.38);
+    font-size: 0.78rem;
+    font-weight: 720;
+    letter-spacing: 0.06em;
+  }
+
+  .sceneTitle {
+    margin: 0;
+    font-size: clamp(2rem, 5.5vw, 4.4rem);
+    font-weight: 850;
+    letter-spacing: -0.05em;
+    line-height: 1.0;
+    color: var(--color-text);
+    max-width: 18ch;
+  }
+
+  // ── Typewriter ────────────────────────────────────────────────────
+  .typewriterBlock {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    max-width: 42rem;
+  }
+
+  .typewriterLine {
+    margin: 0;
+    color: rgba(221, 216, 227, 0.82);
+    font-size: clamp(0.95rem, 1.65vw, 1.12rem);
+    line-height: 1.65;
+    // Each word is a separate span — the line itself is always visible
+  }
+
+  // Individual word span — animates in as React inserts each new span
+  .typewriterWord {
+    display: inline-block;
+    opacity: 0;
+    // animation fills forward so it stays at opacity:1 after playing
+    animation: wordReveal 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes wordReveal {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  // Blinking cursor
+  .typewriterCursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    margin-left: 3px;
+    vertical-align: text-bottom;
+    background: var(--color-accent);
+    border-radius: 1px;
+    animation: cursorBlink 900ms ease-in-out infinite;
+  }
+
+  @keyframes cursorBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+
+  // Skip typing button
+  .skipTypingButton {
+    position: absolute;
+    bottom: -2rem;
+    left: 0;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.2rem;
+    color: rgba(255, 255, 255, 0.35);
+    background: transparent;
+    font-size: 0.58rem;
+    font-weight: 780;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: color 180ms ease, border-color 180ms ease;
+
+    &:hover {
+      color: rgba(255, 255, 255, 0.7);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  // ── Choice Cards ──────────────────────────────────────────────────
+  .storyChoicesArea {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-top: 0.5rem;
+    opacity: 0;
+    transform: translateY(1rem);
+    pointer-events: none;
+    transition:
+      opacity 450ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition-behavior: allow-discrete;
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+
+  .storyChoicesVisible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .storyChoiceCard {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1.1rem 1.15rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.55rem;
+    background: rgba(255, 255, 255, 0.03);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      border-color 220ms ease,
+      background 220ms ease,
+      transform 220ms ease,
+      box-shadow 220ms ease;
+
+    &:hover {
+      transform: translateY(-3px);
+    }
+
+    &:active {
+      transform: scale(0.97) translateY(0);
+    }
+  }
+
+  .storyChoiceCardPrimary {
+    border-color: rgba(227, 161, 94, 0.38);
+    background: rgba(227, 161, 94, 0.06);
+
+    &:hover {
+      border-color: rgba(227, 161, 94, 0.65);
+      background: rgba(227, 161, 94, 0.1);
+      box-shadow:
+        0 0 0 1px rgba(227, 161, 94, 0.12),
+        0 1rem 2.5rem rgba(227, 161, 94, 0.12),
+        0 0.4rem 1rem rgba(0, 0, 0, 0.25);
+    }
+  }
+
+  .storyChoiceCardSecondary {
+    border-color: rgba(255, 255, 255, 0.09);
+    background: rgba(255, 255, 255, 0.025);
+
+    &:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  .choiceCardIndex {
+    display: grid;
+    flex: 0 0 1.6rem;
+    width: 1.6rem;
+    height: 1.6rem;
+    place-items: center;
+    margin-top: 0.1rem;
+    border-radius: 50%;
+    border: 1px solid rgba(227, 161, 94, 0.35);
+    color: var(--color-accent);
+    font-size: 0.62rem;
+    font-weight: 850;
+    flex-shrink: 0;
+  }
+
+  .choiceCardBody {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    flex: 1;
+  }
+
+  .choiceCardLabel {
+    display: block;
+    color: var(--color-text);
+    font-size: 0.9rem;
+    font-weight: 850;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .choiceCardDescription {
+    display: block;
+    color: rgba(221, 216, 227, 0.52);
+    font-size: 0.72rem;
+    font-weight: 560;
+    line-height: 1.45;
+  }
+
+  .choiceCardArrow {
+    align-self: center;
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 0.9rem;
+    transition: color 220ms ease, transform 220ms ease;
+    flex-shrink: 0;
+
+    .storyChoiceCard:hover & {
+      color: var(--color-accent);
+      transform: translateX(3px);
+    }
+  }
+
+  // ── Signal Grids (foundation / products) ─────────────────────────
+  .sceneSignalGrid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.65rem;
+
+    span {
+      display: grid;
+      place-items: center;
+      min-height: 4rem;
+      padding: 0.65rem;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 0.4rem;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--color-text);
+      font-size: 0.68rem;
+      font-weight: 820;
+      text-align: center;
+    }
+  }
+
+  // ── Project Rooms ─────────────────────────────────────────────────
+  .projectRoomsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .projectRoomCard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 13rem;
+    padding: 1.4rem 1.4rem 1.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-top: 2px solid rgba(227, 161, 94, 0.62);
+    border-radius: 0.6rem;
+    background:
+      linear-gradient(145deg, rgba(13, 13, 18, 0.72), rgba(3, 3, 4, 0.9)),
+      radial-gradient(circle at 88% 0%, rgba(227, 161, 94, 0.055), transparent 32%);
+    color: var(--color-text);
+    text-align: left;
+    cursor: pointer;
+    overflow: hidden;
+    transition:
+      border-color 250ms ease,
+      background 250ms ease,
+      transform 250ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 250ms ease;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(227, 161, 94, 0.055);
+      opacity: 0;
+      transition: opacity 250ms ease;
+      pointer-events: none;
+    }
+
+    &:hover::before,
+    &[aria-pressed="true"]::before {
+      opacity: 1;
+    }
+
+    &:hover {
+      transform: translateY(-4px);
+      border-color: rgba(227, 161, 94, 0.42);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.04),
+        0 1.5rem 3rem rgba(0, 0, 0, 0.35),
+        0 0 2rem rgba(227, 161, 94, 0.055);
+    }
+
+    &:active {
+      transform: translateY(-2px) scale(0.99);
+    }
+  }
+
+  .selectedProjectRoom {
+    border-color: rgba(227, 161, 94, 0.5) !important;
+    background:
+      linear-gradient(145deg, rgba(13, 13, 18, 0.82), rgba(3, 3, 4, 0.94)),
+      radial-gradient(circle at 88% 0%, rgba(227, 161, 94, 0.075), transparent 32%) !important;
+    transform: translateY(-4px);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.05),
+      0 1.5rem 3rem rgba(0, 0, 0, 0.35) !important;
+  }
+
+  // Numbered badge
+  .cardNum {
+    display: block;
+    color: rgba(227, 161, 94, 0.58);
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.6rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Card title — company / project name
+  .cardTitle {
+    display: block;
+    flex: 1;
+    font-size: 1.15rem;
+    font-weight: 850;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+    margin-bottom: 0.45rem;
+  }
+
+  // One-line role / subtitle
+  .cardSubtitle {
+    margin: 0 0 0.85rem;
+    color: rgba(221, 216, 227, 0.45);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  // Tag chip row
+  .cardTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: auto;
+  }
+
+  .cardTag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    color: rgba(221, 216, 227, 0.5);
+    font-size: 0.66rem;
+    font-weight: 720;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  // Arrow indicator (appears on hover)
+  .cardArrow {
+    position: absolute;
+    bottom: 1.2rem;
+    right: 1.2rem;
+    color: rgba(255, 255, 255, 0.12);
+    font-size: 1rem;
+    transition: color 250ms ease, transform 250ms ease;
+
+    .projectRoomCard:hover & {
+      color: rgba(227, 161, 94, 0.7);
+      transform: translate(3px, -3px);
+    }
+  }
+
+  .projectRoomDetail {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid rgba(227, 161, 94, 0.22);
+    border-radius: 0.5rem;
+    background: rgba(3, 3, 4, 0.5);
+    backdrop-filter: blur(8px);
+
+    p {
+      margin: 0 0 0.5rem;
+      color: var(--color-accent);
+      font-size: 0.65rem;
+      font-weight: 820;
+    }
+
+    h2 {
+      margin: 0 0 0.8rem;
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      letter-spacing: -0.04em;
+    }
+
+    span {
+      display: block;
+      margin-top: 0.4rem;
+      color: rgba(221, 216, 227, 0.8);
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    dl {
+      display: grid;
+      gap: 0.65rem;
+      margin: 0;
+    }
+
+    div {
+      display: grid;
+      gap: 0.2rem;
+    }
+
+    dt {
+      color: var(--color-accent);
+      font-size: 0.58rem;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    dd {
+      margin: 0;
+      color: rgba(221, 216, 227, 0.8);
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+  }
+
+  .storyTagList,
+  .projectRoomActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    grid-column: 1 / -1;
+  }
+
+  .storyTagList span {
+    padding: 0.32rem 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    color: var(--color-muted);
+    font-size: 0.6rem;
+    font-weight: 780;
+  }
+
+  .projectRoomActions button {
+    min-height: 2.2rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0.28rem;
+    color: var(--color-text);
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 0.66rem;
+    font-weight: 820;
+    cursor: pointer;
+
+    &:hover {
+      color: #050506;
+      border-color: var(--color-accent);
+      background: var(--color-accent);
+    }
+  }
+
+  // ── Working Style ─────────────────────────────────────────────────
+  .workingStyleGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .workingStyleCard {
+    min-height: 10rem;
+    padding: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 0.45rem;
+    background: rgba(255, 255, 255, 0.03);
+
+    span {
+      color: var(--color-accent);
+    }
+
+    h3 {
+      margin: 0.9rem 0 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    p {
+      margin: 0;
+      color: var(--color-muted);
+      font-size: 0.76rem;
+      line-height: 1.5;
+    }
+  }
+
+  // ── Contact Ending ────────────────────────────────────────────────
+  .storyContactEnding {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .storyContactActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+
+    a {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.8rem;
+      padding: 0.72rem 1rem;
+      overflow: clip;
+      border: 1px solid var(--border-soft);
+      border-radius: 0.3rem;
+      color: var(--color-text);
+      background: rgba(5, 5, 7, 0.74);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: color 180ms ease, border-color 180ms ease, background 180ms ease, transform 180ms ease;
+
+      &:hover {
+        color: #050506;
+        border-color: var(--color-accent);
+        background: var(--color-accent);
+        transform: translateY(-2px);
+      }
+
+      &:hover .buttonLabel {
+        opacity: 0;
+        transform: translateY(-145%);
+        transition-delay: 0ms;
+      }
+
+      &:hover .buttonLabelClone {
+        opacity: 1;
+        transform: translateY(0);
+        transition-delay: 130ms;
+      }
+    }
+  }
+
+  .storyContactGrid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 1rem;
+    align-items: start;
+
+    > div:first-child {
+      padding: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 0.45rem;
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    p {
+      margin: 0 0 0.6rem;
+      color: var(--color-text);
+      font-size: clamp(1.3rem, 3vw, 1.9rem);
+      font-weight: 850;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+    }
+
+    > div:first-child span {
+      color: var(--color-muted);
+      font-size: 0.76rem;
+    }
+  }
+
+  // ── Avatar Placeholder ────────────────────────────────────────────
+  .storyAvatarPlaceholder {
+    position: fixed;
+    z-index: 4;
+    bottom: 2rem;
+    right: 2rem;
+    display: grid;
+    place-items: center;
+    width: 4.8rem;
+    height: 4.8rem;
+    animation: avatarFloat 4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    pointer-events: none;
+  }
+
+  // Slow breathing outer ring
+  .avatarRingOuter {
+    position: absolute;
+    inset: -0.55rem;
+    border-radius: 50%;
+    border: 1px solid rgba(227, 161, 94, 0.14);
+    animation: ringBreathe 4s ease-in-out infinite;
+  }
+
+  // Main glass orb
+  .avatarOrbInner {
+    position: relative;
+    width: 4.8rem;
+    height: 4.8rem;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid rgba(227, 161, 94, 0.22);
+    background:
+      radial-gradient(ellipse 70% 60% at 38% 35%, rgba(255, 255, 255, 0.06), transparent),
+      linear-gradient(145deg, rgba(227, 161, 94, 0.07), rgba(22, 91, 147, 0.05));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 0.5rem 2rem rgba(0, 0, 0, 0.3),
+      0 0 1.5rem rgba(227, 161, 94, 0.06);
+  }
+
+  // Shimmer sweep — a single diagonal highlight that sweeps across
+  .avatarShimmer {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.06) 48%,
+      rgba(255, 255, 255, 0.03) 52%,
+      transparent 65%
+    );
+    animation: shimmerSweep 5s ease-in-out infinite;
+  }
+
+  // The initial / greeting text
+  .avatarInitial {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: rgba(227, 161, 94, 0.6);
+    font-size: 1.1rem;
+    font-weight: 820;
+    letter-spacing: 0.01em;
+    // Slightly push shadow inward for depth
+    text-shadow: 0 1px 8px rgba(227, 161, 94, 0.3);
+  }
+
+  // Soft ground glow beneath the orb
+  .avatarGroundGlow {
+    position: absolute;
+    bottom: -0.6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(227, 161, 94, 0.18), transparent 70%);
+    filter: blur(4px);
+    animation: glowPulse 4s ease-in-out infinite;
+  }
+
+  @keyframes avatarFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes ringBreathe {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.08); opacity: 1; }
+  }
+
+  @keyframes shimmerSweep {
+    0%   { transform: translateX(-120%); }
+    40%, 100% { transform: translateX(120%); }
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.6; transform: translateX(-50%) scaleX(1); }
+    50% { opacity: 1; transform: translateX(-50%) scaleX(1.15); }
+  }
+
+  // ── Legacy / Hero story button (used on homepage) ─────────────────
+  .storyHeroButton {
+    border-color: rgba(227, 161, 94, 0.42);
+    background:
+      linear-gradient(135deg, rgba(227, 161, 94, 0.18), rgba(22, 91, 147, 0.12)),
+      rgba(5, 5, 7, 0.74);
+    box-shadow: 0 0 0 1px rgba(227, 161, 94, 0.08), 0 0.8rem 2rem rgba(227, 161, 94, 0.08);
+  }
+
+  // ── Focus rings ───────────────────────────────────────────────────
+  .storyControlsHome:focus-visible,
+  .storyControlBtn:focus-visible,
+  .storyChoiceCard:focus-visible,
+  .projectRoomCard:focus-visible,
+  .projectRoomActions button:focus-visible,
+  .storyContactActions a:focus-visible,
+  .skipTypingButton:focus-visible {
+    @include focus-ring;
+  }
+
+  // ── Responsive: Tablet ────────────────────────────────────────────
+  @include mq("tablet") {
+    .progressChapterNum {
+      font-size: clamp(3rem, 8vw, 5rem);
+    }
+
+    .sceneSignalGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .workingStyleGrid,
+    .storyContactGrid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .storyChoicesArea {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  // ── Responsive: Phone ─────────────────────────────────────────────
+  @include mq("phone") {
+    .storyProgressPath {
+      bottom: 1.2rem;
+      left: 1rem;
+    }
+
+    .progressChapterNum {
+      font-size: clamp(2.5rem, 12vw, 4rem);
+    }
+
+    .storyControls {
+      padding: 0.6rem 1rem;
+    }
+
+    .storyAvatarPlaceholder {
+      bottom: 1rem;
+      right: 1rem;
+      width: 3.4rem;
+      height: 3.4rem;
+    }
+
+    .avatarOrbInner {
+      width: 3.4rem;
+      height: 3.4rem;
+    }
+
+    .avatarInitial {
+      font-size: 1rem;
+    }
+
+    .sceneTitle {
+      font-size: clamp(1.7rem, 7vw, 2.8rem);
+    }
+
+    .storyChoicesArea {
+      grid-template-columns: 1fr;
+    }
+
+    .projectRoomsGrid,
+    .sceneSignalGrid,
+    .workingStyleGrid,
+    .projectRoomDetail,
+    .storyContactGrid {
+      grid-template-columns: 1fr;
+    }
+
+    .projectRoomCard,
+    .workingStyleCard {
+      min-height: auto;
+    }
+  }
+
+  // ── Reduced Motion ────────────────────────────────────────────────
+  @media (prefers-reduced-motion: reduce) {
+    .sceneBackground {
+      transition: none;
+    }
+
+    .storySceneContent {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+
+    .storySceneExiting {
+      animation: none;
+    }
+
+    .storyChoicesArea {
+      transition: none;
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+
+    .typewriterCursor {
+      animation: none;
+    }
+
+    .typewriterWord {
+      opacity: 1;
+      animation: none;
+      transform: none;
+    }
+
+    .storyChoiceCard {
+      transition: none;
+    }
+
+    .storyAvatarPlaceholder,
+    .avatarShimmer,
+    .avatarRingOuter,
+    .avatarGroundGlow {
+      animation: none;
+    }
+
+    .progressChapterNum,
+    .progressLabel,
+    .choiceCardArrow {
+      transition: none;
+    }
+  }
+}

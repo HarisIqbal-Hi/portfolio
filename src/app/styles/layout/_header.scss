@@ -17,7 +17,7 @@
     grid-template-columns: auto 1fr auto;
     align-items: center;
     gap: 3rem;
-    width: min(100%, 64rem);
+    width: min(100%, 70rem);
     min-height: 4.4rem;
     margin-inline: auto;
   }
@@ -40,7 +40,7 @@
 
   .navLinks {
     display: flex;
-    gap: 2.8rem;
+    gap: 2.15rem;
 
     a {
       position: relative;
@@ -61,6 +61,11 @@
         color: #050506;
         background: var(--color-accent);
       }
+
+      &.activeNavLink {
+        color: #050506;
+        background: var(--color-accent);
+      }
     }
   }
 
@@ -69,27 +74,63 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2rem;
-    aspect-ratio: 1;
+    width: 2.2rem;
+    min-height: 2.2rem;
     overflow: clip;
     border: 1px solid var(--border-soft);
-    border-radius: 0.35rem;
-    color: var(--color-muted);
-    font-size: 0.8rem;
+    border-radius: 0.25rem;
+    color: var(--color-text);
+    background: rgba(255, 255, 255, 0.025);
+    font-size: 0.72rem;
+    font-weight: 800;
     text-decoration: none;
+    transition: color 180ms ease, border-color 180ms ease, background 180ms ease, transform 180ms ease;
 
     &:hover {
       color: #050506;
       border-color: var(--color-accent);
       background: var(--color-accent);
+      transform: translateY(-2px);
+    }
+  }
+
+  .paletteTrigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 2rem;
+    padding: 0.35rem 0.45rem 0.35rem 0.65rem;
+    border: 1px solid var(--border-soft);
+    border-radius: 0.35rem;
+    color: var(--color-muted);
+    background: rgba(255, 255, 255, 0.025);
+    font-size: 0.62rem;
+    font-weight: 750;
+    cursor: pointer;
+    transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+
+    &:hover {
+      color: var(--color-text);
+      border-color: rgba(227, 161, 94, 0.46);
+      background: rgba(227, 161, 94, 0.08);
+    }
+
+    kbd {
+      padding: 0.2rem 0.3rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 0.2rem;
+      color: #d4ced8;
+      background: #101014;
+      font: inherit;
     }
   }
 
   .logo:focus-visible,
   .navLinks a:focus-visible,
-  .headerMail:focus-visible {
+  .headerMail:focus-visible,
+  .paletteTrigger:focus-visible {
     @include focus-ring;
   }
 
 }
-

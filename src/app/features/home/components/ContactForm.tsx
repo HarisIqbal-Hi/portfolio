@@ -6,9 +6,15 @@ import styles from "@/app/page.module.scss";
 
 type ContactFormProps = {
   email: string;
+  messagePlaceholder?: string;
+  subjectPrefix?: string;
 };
 
-export function ContactForm({ email }: ContactFormProps) {
+export function ContactForm({
+  email,
+  messagePlaceholder = "Tell me about your project...",
+  subjectPrefix = "Portfolio inquiry",
+}: ContactFormProps) {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -16,7 +22,7 @@ export function ContactForm({ email }: ContactFormProps) {
     const name = String(formData.get("name") ?? "").trim();
     const senderEmail = String(formData.get("email") ?? "").trim();
     const message = String(formData.get("message") ?? "").trim();
-    const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+    const subject = encodeURIComponent(`${subjectPrefix} from ${name}`);
     const body = encodeURIComponent(
       `Name: ${name}\nEmail: ${senderEmail}\n\nMessage:\n${message}`,
     );
@@ -36,7 +42,7 @@ export function ContactForm({ email }: ContactFormProps) {
       </label>
       <label>
         Message
-        <textarea name="message" placeholder="Tell me about your project..." rows={5} required />
+        <textarea name="message" placeholder={messagePlaceholder} rows={5} required />
       </label>
       <button type="submit">
         <span className={styles.buttonLabel}>Send message <span aria-hidden="true">↗</span></span>

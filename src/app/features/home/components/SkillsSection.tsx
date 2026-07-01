@@ -24,7 +24,7 @@ export function SkillsSection() {
       </div>
       <div className={styles.technicalStack}>
         <div className={styles.stackIntro}>
-          <p>Technical stack</p>
+          <p>Core Web Engineering Stack</p>
           <span>The tools and engineering practices I use to take products from interface to production.</span>
         </div>
         <div className={styles.skillGroups}>

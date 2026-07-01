@@ -13,6 +13,10 @@
 # production
 /build
 
+# generated document previews
+/tmp/pdfs/*.pdf
+/tmp/pdfs/verify/
+
 # misc
 .DS_Store
 *.pem

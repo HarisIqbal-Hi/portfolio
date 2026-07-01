@@ -15,67 +15,97 @@
     text-transform: uppercase;
   }
 
-  .workKicker {
-    font-weight: 300;
-  }
+  .workKicker { font-weight: 800; }
 
   .sectionIntro {
     display: grid;
-    grid-template-columns: 0.55fr 1.45fr;
+    grid-template-columns: 0.62fr 1.38fr;
     align-items: end;
-    gap: 2rem;
+    gap: 3rem;
     margin-bottom: 2.5rem;
+
+    > div:first-child > span {
+      color: var(--color-muted);
+      font-size: 0.68rem;
+    }
+
+    > div:last-child > p {
+      max-width: 37rem;
+    }
   }
 
   .projectGrid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
+    scroll-margin-top: 6rem;
   }
 
   .projectCard {
-    display: grid;
-    min-height: 28rem;
+    display: flex;
+    min-width: 0;
+    min-height: 35rem;
+    flex-direction: column;
     padding: 1.5rem;
     overflow: hidden;
     border: 1px solid var(--border-soft);
-    border-radius: 0.6rem;
+    border-radius: 0.65rem;
     background:
-      radial-gradient(circle at 85% 12%, rgba(135, 76, 37, 0.22), transparent 33%),
+      radial-gradient(circle at 85% 10%, rgba(135, 76, 37, 0.22), transparent 30%),
       linear-gradient(150deg, #140f0b, #060608 60%);
+    transition: border-color 180ms ease, transform 220ms ease;
 
     &:nth-child(even) {
       background:
-        radial-gradient(circle at 18% 12%, rgba(19, 73, 113, 0.26), transparent 33%),
+        radial-gradient(circle at 18% 10%, rgba(19, 73, 113, 0.26), transparent 31%),
         linear-gradient(150deg, #091016, #060608 60%);
+    }
+
+    &:hover {
+      border-color: rgba(227, 161, 94, 0.42);
+      transform: translateY(-3px);
     }
   }
 
   .projectTopline {
     display: flex;
     justify-content: space-between;
+    gap: 1rem;
     color: var(--color-muted);
-    font-size: 0.65rem;
+    font-size: 0.62rem;
     font-weight: 800;
     letter-spacing: 0.07em;
+    text-align: right;
     text-transform: uppercase;
   }
 
   .projectBody {
-    align-self: end;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-top: 6rem;
 
     h3 {
       margin: 0;
-      font-size: clamp(2.5rem, 5vw, 4.8rem);
+      font-size: clamp(2.5rem, 4.5vw, 4.5rem);
       letter-spacing: -0.065em;
       line-height: 0.95;
     }
 
     > p {
+      max-width: 37rem;
       margin: 1.2rem 0 0;
       color: var(--color-muted);
-      font-size: 0.82rem;
+      font-size: 0.79rem;
       line-height: 1.6;
+    }
+
+    .projectResult {
+      padding-left: 0.75rem;
+      border-left: 2px solid var(--color-accent);
+      color: #e1d9e5;
+      font-weight: 700;
     }
   }
 
@@ -83,7 +113,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
-    margin: 1.4rem 0 0;
+    margin: 1.35rem 0 0;
     padding: 0;
     list-style: none;
 
@@ -92,10 +122,73 @@
       border: 1px solid var(--border-soft);
       border-radius: 999px;
       color: #cbc6d0;
-      font-size: 0.63rem;
+      font-size: 0.61rem;
       font-weight: 750;
     }
   }
 
-}
+  .caseDetails {
+    margin-top: 1.4rem;
+    border-top: 1px solid var(--border-soft);
 
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 1rem 0;
+      color: #dad4df;
+      font-size: 0.67rem;
+      font-weight: 850;
+      cursor: pointer;
+      list-style: none;
+
+      &::-webkit-details-marker { display: none; }
+      &:focus-visible { @include focus-ring; }
+
+      span:last-child {
+        display: grid;
+        width: 1.5rem;
+        height: 1.5rem;
+        place-items: center;
+        border: 1px solid var(--border-soft);
+        border-radius: 50%;
+        color: var(--color-accent);
+        font-size: 1rem;
+        transition: transform 180ms ease;
+      }
+    }
+
+    &[open] summary span:last-child { transform: rotate(45deg); }
+
+    dl {
+      display: grid;
+      gap: 1rem;
+      margin: 1.25rem 0 0;
+      padding: 1.1rem;
+      border: 1px solid var(--border-faint);
+      border-radius: 0.4rem;
+      background: rgba(2, 2, 3, 0.45);
+    }
+
+    dl div {
+      display: grid;
+      grid-template-columns: 7rem 1fr;
+      gap: 1rem;
+    }
+
+    dt {
+      color: var(--color-accent);
+      font-size: 0.61rem;
+      font-weight: 850;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    dd {
+      margin: 0;
+      color: var(--color-muted);
+      font-size: 0.7rem;
+      line-height: 1.55;
+    }
+  }
+}
